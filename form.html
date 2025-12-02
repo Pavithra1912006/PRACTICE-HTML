@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Validation</title>
+    <style>
+        .error {
+            color: red;
+            font-size: 0.9em;
+        }
+    </style>
+    <script>
+        // Function to validate the form before submission
+        function validateForm(event) {
+            let isValid = true;
+
+            // 1. Validate that a text input field is not empty
+            const textInput = document.getElementById('textInput');
+            const textError = document.getElementById('textError');
+            if (textInput.value.trim() === "") {
+                textError.textContent = "This field cannot be empty.";
+                isValid = false;
+            } else {
+                textError.textContent = "";
+            }
+
+            // 2. Check if an email input field contains the "@" symbol
+            const emailInput = document.getElementById('email');
+            const emailError = document.getElementById('emailError');
+            if (!emailInput.value.includes('@')) {
+                emailError.textContent = "Please enter a valid email address.";
+                isValid = false;
+            } else {
+                emailError.textContent = "";
+            }
+
+            // 3. Ensure that a password input field contains at least 6 characters
+            const passwordInput = document.getElementById('password');
+            const passwordError = document.getElementById('passwordError');
+            if (passwordInput.value.length < 6) {
+                passwordError.textContent = "Password must be at least 6 characters long.";
+                isValid = false;
+            } else {
+                passwordError.textContent = "";
+            }
+
+            // 4. Validate that a number input field contains only digits
+            const numberInput = document.getElementById('number');
+            const numberError = document.getElementById('numberError');
+            if (!/^\d+$/.test(numberInput.value)) {
+                numberError.textContent = "Please enter a valid number (only digits).";
+                isValid = false;
+            } else {
+                numberError.textContent = "";
+            }
+
+            // 5. Validate that two password fields match
+            const confirmPasswordInput = document.getElementById('confirmPassword');
+            const confirmPasswordError = document.getElementById('confirmPasswordError');
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                confirmPasswordError.textContent = "Passwords do not match.";
+                isValid = false;
+            } else {
+                confirmPasswordError.textContent = "";
+            }
+
+            // 6. Display an error message if a text input field is empty
+            const phoneInput = document.getElementById('phone');
+            const phoneError = document.getElementById('phoneError');
+            if (phoneInput.value.trim() === "") {
+                phoneError.textContent = "Phone number is required.";
+                isValid = false;
+            } else {
+                phoneError.textContent = "";
+            }
+
+            // 7. Check if a phone number input field contains exactly 10 digits
+            if (phoneInput.value.length !== 10 || !/^\d+$/.test(phoneInput.value)) {
+                phoneError.textContent = "Phone number must contain exactly 10 digits.";
+                isValid = false;
+            }
+
+            // If the form is valid, redirect to the success page
+            if (isValid) {
+                // Redirect to the success page
+                window.location.href = "success.html"; // Replace with your actual success page URL
+            } else {
+                // Prevent form submission if validation fails
+                event.preventDefault();
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Form Validation</h1>
+
+    <form onsubmit="validateForm(event)">
+        <!-- Text Input Field -->
+        <label for="textInput">Text Field:</label>
+        <input type="text" id="textInput" placeholder="Enter text">
+        <p id="textError" class="error"></p>
+
+        <br><br>
+
+        <!-- Email Input Field -->
+        <label for="email">Email:</label>
+        <input type="email" id="email" placeholder="Enter your email">
+        <p id="emailError" class="error"></p>
+
+        <br><br>
+
+        <!-- Password Input Field -->
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <p id="passwordError" class="error"></p>
+
+        <br><br>
+
+        <!-- Confirm Password Field -->
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword" placeholder="Confirm password">
+        <p id="confirmPasswordError" class="error"></p>
+
+        <br><br>
+
+        <!-- Number Input Field -->
+        <label for="number">Number (only digits):</label>
+        <input type="text" id="number" placeholder="Enter a number">
+        <p id="numberError" class="error"></p>
+
+        <br><br>
+
+        <!-- Phone Number Input Field -->
+        <label for="phone">Phone Number (10 digits):</label>
+        <input type="text" id="phone" placeholder="Enter your phone number">
+        <p id="phoneError" class="error"></p>
+
+        <br><br>
+
+        <!-- Submit Button -->
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>

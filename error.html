@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invalid Input Error</title>
+</head>
+<body>
+
+    <h1>Check Input for Error</h1>
+
+    <!-- Input field for user to enter a value -->
+    <label for="userInput">Enter a number:</label>
+    <input type="text" id="userInput" placeholder="Enter a number">
+    <button onclick="validateInput()">Check Input</button>
+
+    <script>
+        function validateInput() {
+            // Get the value entered by the user
+            const input = document.getElementById("userInput").value;
+
+            try {
+                // Check if the input is a number and is positive
+                if (isNaN(input)) {
+                    throw new Error("Input is not a number!");
+                }
+                if (input < 0) {
+                    throw new Error("Input cannot be negative!");
+                }
+
+                // If the input is valid
+                console.log("Input is valid:", input);
+                alert("Input is valid: " + input); // Alerting the user about valid input
+            } catch (error) {
+                // If an error occurs, display it
+                console.error("Error:", error.message);
+                alert("Error: " + error.message); // Displaying the error message to the user
+            }
+        }
+    </script>
+
+</body>
+</html>

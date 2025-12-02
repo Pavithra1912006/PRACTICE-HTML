@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Functions with Input</title>
+    <script>
+        // 1. Function to multiply two numbers
+        function multiply() {
+            const a = parseFloat(document.getElementById("num1").value);
+            const b = parseFloat(document.getElementById("num2").value);
+            const result = a * b;
+            document.getElementById("multiplyResult").innerHTML = "Multiplication Result: " + result;
+        }
+
+        // 2. Function to check if a number is positive or negative
+        function checkSign() {
+            const num = parseFloat(document.getElementById("signNum").value);
+            let result = "";
+            if (num > 0) {
+                result = "Positive";
+            } else if (num < 0) {
+                result = "Negative";
+            } else {
+                result = "Zero";
+            }
+            document.getElementById("signResult").innerHTML = "Sign Result: " + result;
+        }
+
+        // 3. Function to return the square of a number
+        function square() {
+            const num = parseFloat(document.getElementById("squareNum").value);
+            const result = num * num;
+            document.getElementById("squareResult").innerHTML = "Square Result: " + result;
+        }
+
+        // 4. Function to concatenate two strings
+        function concatenate() {
+            const str1 = document.getElementById("string1").value;
+            const str2 = document.getElementById("string2").value;
+            const result = str1 + str2;
+            document.getElementById("concatResult").innerHTML = "Concatenation Result: " + result;
+        }
+
+        // 5. Function to convert minutes to seconds
+        function minutesToSeconds() {
+            const minutes = parseFloat(document.getElementById("minutes").value);
+            const result = minutes * 60;
+            document.getElementById("secondsResult").innerHTML = "Seconds: " + result;
+        }
+    </script>
+</head>
+<body>
+    <h1>JavaScript Functions with User Input</h1>
+
+    <!-- Input and Button for Multiplication -->
+    <h3>1. Multiply Two Numbers</h3>
+    <input type="number" id="num1" placeholder="Enter first number">
+    <input type="number" id="num2" placeholder="Enter second number">
+    <button onclick="multiply()">Multiply</button>
+    <p id="multiplyResult"></p>
+
+    <!-- Input and Button for Checking Sign -->
+    <h3>2. Check if a Number is Positive or Negative</h3>
+    <input type="number" id="signNum" placeholder="Enter a number">
+    <button onclick="checkSign()">Check Sign</button>
+    <p id="signResult"></p>
+
+    <!-- Input and Button for Square of a Number -->
+    <h3>3. Get the Square of a Number</h3>
+    <input type="number" id="squareNum" placeholder="Enter a number">
+    <button onclick="square()">Square</button>
+    <p id="squareResult"></p>
+
+    <!-- Input and Button for Concatenating Strings -->
+    <h3>4. Concatenate Two Strings</h3>
+    <input type="text" id="string1" placeholder="Enter first string">
+    <input type="text" id="string2" placeholder="Enter second string">
+    <button onclick="concatenate()">Concatenate</button>
+    <p id="concatResult"></p>
+
+    <!-- Input and Button for Converting Minutes to Seconds -->
+    <h3>5. Convert Minutes to Seconds</h3>
+    <input type="number" id="minutes" placeholder="Enter minutes">
+    <button onclick="minutesToSeconds()">Convert</button>
+    <p id="secondsResult"></p>
+
+</body>
+</html>

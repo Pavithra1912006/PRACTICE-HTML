@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Division with Error Handling</title>
+</head>
+<body>
+    <h1>Division Calculator</h1>
+    <form id="divisionForm">
+        <label for="numerator">Numerator:</label>
+        <input type="number" id="numerator" name="numerator" required>
+        <br><br>
+        <label for="denominator">Denominator:</label>
+        <input type="number" id="denominator" name="denominator" required>
+        <br><br>
+        <button type="button" onclick="divideNumbers()">Divide</button>
+    </form>
+    <p id="result"></p>
+    
+    <script>
+        function divideNumbers() {
+            // Get user inputs
+            const numerator = parseFloat(document.getElementById("numerator").value);
+            const denominator = parseFloat(document.getElementById("denominator").value);
+            const resultElement = document.getElementById("result");
+
+            try {
+                // Validate inputs
+                if (isNaN(numerator) || isNaN(denominator)) {
+                    throw new Error("Invalid input. Please enter numeric values.");
+                }
+
+                // Check for division by zero
+                if (denominator === 0) {
+                    throw new Error("Division by zero is not allowed.");
+                }
+
+                // Perform division
+                const result = numerator / denominator;
+                resultElement.textContent = `Result: ${result}`;
+                resultElement.style.color = "green";
+            } catch (error) {
+                // Display error message
+                resultElement.textContent = `Error: ${error.message}`;
+                resultElement.style.color = "red";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Events</title>
+    <script>
+        // 1. Add a click event listener to a button that displays an alert with a message
+        function showAlert() {
+            alert("Button clicked! This is an alert.");
+        }
+
+        // 2. Implement a mouseover event that changes the background color of a paragraph
+        function changeBackgroundColor() {
+            document.getElementById("colorParagraph").style.backgroundColor = "lightblue";
+        }
+
+        // Reset the background color when mouse leaves the paragraph
+        function resetBackgroundColor() {
+            document.getElementById("colorParagraph").style.backgroundColor = "";
+        }
+
+        // 3. Create a keypress event that logs the key pressed by the user
+        function logKeyPress(event) {
+            console.log("Key pressed: " + event.key);
+        }
+
+        // 4. Implement a double-click event that changes the text of an element
+        function changeText() {
+  document.getElementById("doubleClickText").innerHTML = "Text has been changed after double-click!";
+        }
+    </script>
+</head>
+<body>
+    <h1>JavaScript Events</h1>
+
+    <!-- 1. Click event on button -->
+    <h3>1. Click Event (Button Alert)</h3>
+    <button onclick="showAlert()">Click Me!</button>
+
+    <!-- 2. Mouseover event on paragraph -->
+    <h3>2. Mouseover Event (Change Background Color)</h3>
+    <p 
+        id="colorParagraph" 
+        onmouseover="changeBackgroundColor()" 
+        onmouseleave="resetBackgroundColor()">
+        Hover over this paragraph to change its background color.
+    </p>
+
+    <!-- 3. Keypress event to log key pressed -->
+    <h3>3. Keypress Event (Log Key Pressed)</h3>
+    <input type="text" onkeypress="logKeyPress(event)" placeholder="Press any key here">
+
+    <!-- 4. Double-click event to change text -->
+    <h3>4. Double-click Event (Change Text)</h3>
+    <p id="doubleClickText" ondblclick="changeText()">Double-click this text to change it.</p>
+
+</body>
+</html>
